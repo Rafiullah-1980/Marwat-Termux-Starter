@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
 
     // The "[r]un.py" trick stops pkill from matching its own shell.
     private static final String STOP_CMD =
-            "pkill -f \"[r]un.py\"; pkill -f \"[s]erver.py\"; pkill -f \"[c]loudflared\"; ";
+            "pkill -f \"[r]un.py\"; pkill -f \"marwat/[s]erver.py\"; pkill -f \"[c]loudflared\"; ";
     private static final String START_CMD =
             "cd \"$HOME/marwat\" || exit 1; " + STOP_CMD + "sleep 1; "
             + "nohup sed -i s/\\x27linux\\x27:/\\x27linux\\x27:case\\x20\\x27android\\x27:/ /data/data/com.termux/files/usr/lib/node_modules/localtunnel/node_modules/openurl/openurl.js 2>/dev/null || true; python run_lt.py >> run.log 2>&1 &";
@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
             "cd \"$HOME/marwat\" || exit 1; " + STOP_CMD + "sleep 1; python run_lt.py";
 
     private static final String RESTART_CMD =
-            "pkill -f \"[r]un_lt.py\"; pkill -f \"[s]erver.py\"; pkill -f \"[l]t --port\"; sleep 70; cd \"$HOME/marwat\" || exit 1; nohup python run_lt.py >> run.log 2>&1 &";
+            "pkill -f \"[r]un_lt.py\"; pkill -f \"marwat/[s]erver.py\"; pkill -f \"[l]t --port\"; sleep 70; cd \"$HOME/marwat\" || exit 1; nohup python run_lt.py >> run.log 2>&1 &";
 
     private TextView status;
 
