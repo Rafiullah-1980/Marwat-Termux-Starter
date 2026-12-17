@@ -35,6 +35,9 @@ public class MainActivity extends Activity {
     private static final String START_VISIBLE_CMD =
             "cd \"$HOME/marwat\" || exit 1; " + STOP_CMD + "sleep 1; python run_lt.py";
 
+    private static final String RESTART_CMD =
+            "pkill -f \"[r]un_lt.py\"; pkill -f \"[s]erver.py\"; pkill -f \"[l]t --port\"; sleep 70; cd \"$HOME/marwat\" || exit 1; nohup python run_lt.py >> run.log 2>&1 &";
+
     private TextView status;
 
     @Override
@@ -68,6 +71,9 @@ public class MainActivity extends Activity {
         }));
         root.addView(button("Stop server • سرور بند کریں", new View.OnClickListener() {
             public void onClick(View v) { runInTermux(PATH_FIX + STOP_CMD + "true", true, "Stop command sent"); }
+        }));
+        root.addView(button("Restart server (wait 70s)\nسرور ری اسٹارٹ کریں", new View.OnClickListener() {
+            public void onClick(View v) { runInTermux(PATH_FIX + RESTART_CMD, true, "Restarting... wait 1.5 minutes, then press Check"); }
         }));
         root.addView(button("Check server • سرور چیک کریں", new View.OnClickListener() {
             public void onClick(View v) { checkServer(); }
