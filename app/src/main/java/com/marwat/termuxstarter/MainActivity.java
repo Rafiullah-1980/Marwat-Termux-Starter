@@ -30,10 +30,9 @@ public class MainActivity extends Activity {
     private static final String STOP_CMD =
             "bash $HOME/marwat/ctl.sh stop; ";
     private static final String START_CMD =
-            "bash $HOME/marwat/ctl.sh start" + STOP_CMD + "sleep 1; "
-            + "nohup sed -i s/\\x27linux\\x27:/\\x27linux\\x27:case\\x20\\x27android\\x27:/ /data/data/com.termux/files/usr/lib/node_modules/localtunnel/node_modules/openurl/openurl.js 2>/dev/null || true; python run_lt.py >> run.log 2>&1 &";
+            "bash $HOME/marwat/ctl.sh start";
     private static final String START_VISIBLE_CMD =
-            "cd \"$HOME/marwat\" || exit 1; " + STOP_CMD + "sleep 1; python run_lt.py";
+            "cd \"$HOME/marwat\" || exit 1; bash $HOME/marwat/ctl.sh start; sleep 25; bash $HOME/marwat/ctl.sh status";
 
     private static final String RESTART_CMD =
             "bash $HOME/marwat/ctl.sh restart";
@@ -88,7 +87,7 @@ public class MainActivity extends Activity {
         help.setText("One-time setup in Termux:\n"
                 + "pkg install procps\n"
                 + "mkdir -p ~/.termux && echo \"allow-external-apps=true\" >> ~/.termux/termux.properties\n"
-                + "Then close and reopen Termux. Run \"python run_lt.py\" once by hand to save your GitHub token. "
+                + "Then close and reopen Termux. Run \"python run_cf.py --setup-gh\" once by hand to save your GitHub token. "
                 + "Also allow this app's permission \"Run commands in Termux environment\" "
                 + "(Settings > Apps > Marwat Termux Starter > Permissions).");
 
